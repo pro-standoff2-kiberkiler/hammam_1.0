@@ -1,0 +1,186 @@
+﻿<Window x:Class="хаммам.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:хаммам"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="500" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="ПИЦЦЕРИЯ"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+        <GroupBox Grid.Row="1"
+                  Header="1. Выберите пиццу">
+            <StackPanel>
+                <RadioButton x:Name="MargaritaRbtn"
+                             Content="Маргарита - 480 руб."
+                             IsChecked="True"
+                             Click="AnyParameter_Changed"/>
+                <RadioButton x:Name="PepperoniRbtn"
+                             Content="Пепперони - 490 руб."
+                             IsChecked="True"
+                             Click="AnyParameter_Changed"/>
+                <RadioButton x:Name="HawaiiRbtn"
+                             Content="Гавайская - 500 руб."
+                             IsChecked="True"
+                             Click="AnyParameter_Changed"/>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Grid.Row="2"
+                  Header="2. Количество"
+                  Margin="0 5">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Margin="10">
+                <Button x:Name="MinusBtn"
+                        Content="-"
+                        Width="40"
+                        Height="35"
+                        FontSize="20"
+                        Click="MinusBtn_Click"/>
+                <TextBox x:Name="QuantityTb"
+                         Text="1"
+                         Width="60"
+                         Height="35"
+                         TextAlignment="Center"
+                         FontSize="16"
+                         IsReadOnly="True"/>
+                <Button x:Name="PlusBtn"
+                        Content="+"
+                        Width="40"
+                        Height="35"
+                        FontSize="20"
+                        Click="PlusBtn_Click"/>
+                </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Row="3"
+                  Header="3. Напиток"
+                  Margin="0 5">
+            <StackPanel Margin="10">
+                <CheckBox x:Name="DrinkChbx"
+                          Content="Добавить напиток"
+                          Click="DrinkChbx_Click"/>
+                <Border Margin="20 5 0 0">
+                    <StackPanel x:Name="DrinkPanel"
+                                IsEnabled="False">
+                        <RadioButton x:Name="ColaRbtn"
+                             Content="Кола - 100руб."
+                             IsChecked="True"
+                             Click="AnyParameter_Changed"/>
+                        <RadioButton x:Name="JuiceRbtn"
+                             Content="Сок - 100руб."
+                             IsChecked="True"
+                             Click="AnyParameter_Changed"/>
+                        <RadioButton x:Name="WaterRbtn"
+                             Content="Вода - 100руб."
+                             IsChecked="True"
+                             Click="AnyParameter_Changed"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </GroupBox>
+
+        <Border Grid.Row="4"
+                Grid.ColumnSpan="2"
+                Background="Wheat"
+                BorderBrush="Red"
+                BorderThickness="2"
+                CornerRadius="8"
+                Margin="0 20"
+                Width="250">
+            <TextBlock x:Name="TotalTl"
+                       Text="Итого 450 руб."
+                       FontSize="20"
+                       Foreground="Red"
+                       FontWeight="Bold"
+                       TextAlignment="Center"
+                       Padding="15"/>
+        </Border>
+
+        <StackPanel Grid.Row=   "5"
+                    Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0 20">
+            <Button x:Name="OrderBtn"
+                    Content="Оформить заказ"
+                    Width="140"
+                    Height="45"
+                    Margin="5"
+                    FontSize="14"
+                    Click="OrderBtn_Click"/>
+            <Button x:Name="ResertBtn"
+                    Content="Сбросить"
+                    Width="100"
+                    Height="45"
+                    FontSize="14"
+                    Click="RessertBtn_Click"/>
+        </StackPanel>
+
+        <GroupBox Grid.Row="1"
+                  Grid.Column="2"
+                  Header="4. Способ получения">
+            <StackPanel>
+                <RadioButton x:Name="SamoZOV"
+                             Content="Самовызов - бесплатно"
+                             IsChecked="True"
+                             Click="AnyParameter_Changed"/>
+                <RadioButton x:Name="Dostavka"
+                             Content="Доставка - 150 руб."
+                             IsChecked="True"
+                             Click="AnyParameter_Changed"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Row="2"
+          Grid.Column="2"
+          Header="5. ПРОМОКОД">
+            <StackPanel>
+                <TextBox x:Name="promo"
+                         Height="30"
+                         Width="150"
+                         FontSize="14"
+                         HorizontalAlignment="Left"/>
+                <TextBlock x:Name="PromoTRue"
+                           Height="30"
+                           Width="150"
+                           FontSize="14"
+                           HorizontalAlignment="Left"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Row="3"
+                  Grid.Column="2"
+                  Header="5. Доп. Ингридиенты">
+            <StackPanel>
+                <RadioButton x:Name="CheesRbtn"
+                             Content="Сыр - 75"
+                             IsChecked="True"/>
+                <RadioButton x:Name="MushroomsRbtn"
+                             Content="Грибы - 200"
+                             IsChecked="True"/>
+                <RadioButton x:Name="pepperRbtn"
+                             Content="Халапеньо - 150"
+                             IsChecked="True"/>
+            </StackPanel>
+        </GroupBox>
+
+
+    </Grid>
+  
+</Window>
