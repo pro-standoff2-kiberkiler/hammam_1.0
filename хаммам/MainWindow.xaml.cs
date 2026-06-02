@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Collections.Generic;
 
 namespace хаммам
 {
@@ -20,15 +22,18 @@ namespace хаммам
         private int priceMargarita = 450;
         private int pricePepperoni = 550;
         private int priceHawaii = 500;
-        private int priceCola = 100;
-        private int priceJuice = 80;
-        private int priceWater = 50;
+        private int priceCola = 200;
+        private int priceJuice = 150;
+        private int priceWater = 100;
         private int priceDelivery = 150;
+        private int priceCheese = 75;
+        private int priceMush = 200;
+        private int pricePepper = 150;
+
         public MainWindow()
         {
             InitializeComponent();
         }
-        //получаем цену выбраной пиццы
         private int GetPizzaPrice()
         {
             if (MargaritaRbtn.IsChecked == true)
@@ -38,7 +43,7 @@ namespace хаммам
             else
                 return priceHawaii;
         }
-        //получаем название пиццы
+
         private string GetPizzaName()
         {
             if (MargaritaRbtn.IsChecked == true)
@@ -48,14 +53,14 @@ namespace хаммам
             else
                 return "Гавайская";
         }
-        //получаем количество
+
         private int GetQuantity()
         {
             if (int.TryParse(QuantityTb.Text, out int quantity))
                 return quantity;
-            return 1;
+            return 1;      
         }
-        //Получаем цену напитков
+
         private int GetDrinkPrice()
         {
             if (DrinkChbx.IsChecked != true)
@@ -68,7 +73,7 @@ namespace хаммам
             else
                 return priceWater;
         }
-        //получаем название напитков
+
         private string GetDrinkName()
         {
             if (DrinkChbx.IsChecked != true)
@@ -81,29 +86,7 @@ namespace хаммам
             else
                 return "Вода";
         }
-        private void UpdateTotal()
-        {
-            int pizzaPrice = GetPizzaPrice();
-            int quantity = GetQuantity();
-            int drinkPrice = GetDrinkPrice();
-            int deliveryPrice = GetDeliveryPrice();
-            int extraPrice = GetExtraPrice();
-            int total = (pizzaPrice * quantity) + drinkPrice + deliveryPrice + extraPrice;
-            if (HasDiscount())
-            {
-                total = (int)(total * 0.9);
-            }
-
-            TotalTl.Text = $"ИТОГО: {total} руб.";
-            if (total > 1000)
-            {
-                TotalTl.Foreground = Brushes.Green;
-            }
-            else
-            {
-                TotalTl.Foreground = Brushes.Red;
-            }
-        }
+        
 
         private bool HasDiscount()
         {
@@ -138,6 +121,93 @@ namespace хаммам
             DrinkPanel.IsEnabled = isEnabled;
             UpdateTotal();
         }
+        
+        private string GetDeliveryName()
+        {
+            if (Dostavka.IsChecked == true)
+            {
+                return "Доставка";
+            }
+            else
+            {
+                return "Самовывоз";
+            }
+        }
+        private int GetDeliveryPrice()
+        {
+            if (Dostavka.IsChecked == true)
+                return priceDelivery;
+
+            return 0;
+        }
+        //private int GetCheesePrice()
+        //{
+        //    if (CheesRbtn.IsChecked == true)
+        //        return priceCheese;
+
+        //    return 0;
+        //}
+        private int GetExtraPrice()
+        {
+            int total = 0;
+
+            if (CheesRbtn.IsChecked == true)
+                total += priceCheese;
+
+            if (MushroomsRbtn.IsChecked == true)
+                total += priceMush;
+
+            if (pepperRbtn.IsChecked == true)
+                total += pricePepper;
+
+            return total;
+        }
+
+        private string GetExtraName()
+        {
+            List<string> extras = new List<string>();
+
+            if (CheesRbtn.IsChecked == true)
+                extras.Add("Сыр");
+
+            if (MushroomsRbtn.IsChecked == true)
+                extras.Add("Грибы");
+
+            if (pepperRbtn.IsChecked == true)
+                extras.Add("Халапеньо");
+
+            if (extras.Count == 0)
+                return "не выбрано";
+
+            return string.Join(", ", extras);
+        }
+
+
+        private void UpdateTotal()
+        {
+            int pizzaPrice = GetPizzaPrice();
+            int quantity = GetQuantity();
+            int drinkPrice = GetDrinkPrice();
+            int deliveryPrice = GetDeliveryPrice();
+            //int CheesePrice = GetCheesePrice();
+            //int extraPrice = GetExtraPrice();
+            int total = (pizzaPrice * quantity) + drinkPrice + deliveryPrice + GetExtraPrice();
+            if (HasDiscount())
+            {
+                total = (int)(total * 0.9);
+            }
+
+            TotalTl.Text = $"ИТОГО: {total} руб.";
+            if (total > 1000)
+            {
+                TotalTl.Foreground = Brushes.Green;
+            }
+            else
+            {
+                TotalTl.Foreground = Brushes.Red;
+            }
+        }
+
         private void OrderBtn_Click(object sender, RoutedEventArgs e)
         {
             string pizzaName = GetPizzaName();
@@ -162,58 +232,8 @@ namespace хаммам
             MessageBox.Show(message, "Заказ оформлен", MessageBoxButton.OK, MessageBoxImage.Information);
             ResetAll();
         }
-        private string GetDeliveryName()
-        {
-            if (Dostavka.IsChecked == true)
-            {
-                return "Доставка";
-            }
-            else
-            {
-                return "Самовывоз";
-            }
-        }
-        private int GetDeliveryPrice()
-        {
-            if (Dostavka.IsChecked == true)
-                return priceDelivery;
 
-            return 0;
-        }
-
-        private int GetExtraPrice()
-        {
-            int total = 0;
-
-            if (CheesRbtn.IsChecked == true)
-                total += 75;
-
-            if (MushroomsRbtn.IsChecked == true)
-                total += 200;
-
-            if (pepperRbtn.IsChecked == true)
-                total += 150;
-
-           
-
-            return total;
-        }
-
-        private string GetExtraName()
-        {
-            if (CheesRbtn.IsChecked == true)
-                return "Сыр";
-            if (.IsChecked == true)
-                return "Бекончик";
-            if (OlivkiChbx.IsChecked == true)
-                return "Оливочки";
-            if (GribChbx.IsChecked == true)
-                return "Грибочки";
-            else
-                return "ХАХАХАХ ЛОШАРА ЕБАНЫЙ БЕДНОЕ ЧМО";
-        }
-
-        private void ReserBtn_Click(object sender, RoutedEventArgs e)
+        private void RessertBtn_Click(object sender, RoutedEventArgs e)
         {
             ResetAll();
         }
@@ -224,13 +244,12 @@ namespace хаммам
             DrinkChbx.IsChecked = false;
             WaterRbtn.IsChecked = true;
             DrinkPanel.IsEnabled = false;
-            CheeseChbx.IsChecked = false;
-            BaconChbx.IsChecked = false;
-            OlivkiChbx.IsChecked = false;
-            GribChbx.IsChecked = false;
-            DeliveryRbtn.IsChecked = false;
+            CheesRbtn.IsChecked = false;
+            MushroomsRbtn.IsChecked = false;
+            pepperRbtn.IsChecked = false;
+            Dostavka.IsChecked = false;
+            promo.Text = " ";
             UpdateTotal();
         }
     }
 }
-    }

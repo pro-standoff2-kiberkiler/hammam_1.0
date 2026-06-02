@@ -79,15 +79,15 @@
                     <StackPanel x:Name="DrinkPanel"
                                 IsEnabled="False">
                         <RadioButton x:Name="ColaRbtn"
-                             Content="Кола - 100руб."
+                             Content="Кола - 200 руб."
                              IsChecked="True"
                              Click="AnyParameter_Changed"/>
                         <RadioButton x:Name="JuiceRbtn"
-                             Content="Сок - 100руб."
+                             Content="Сок - 150 руб."
                              IsChecked="True"
                              Click="AnyParameter_Changed"/>
                         <RadioButton x:Name="WaterRbtn"
-                             Content="Вода - 100руб."
+                             Content="Вода - 100 руб."
                              IsChecked="True"
                              Click="AnyParameter_Changed"/>
                     </StackPanel>
@@ -149,7 +149,7 @@
 
         <GroupBox Grid.Row="2"
           Grid.Column="2"
-          Header="5. ПРОМОКОД">
+          Header="5. ПРОМОКОД (pizza)">
             <StackPanel>
                 <TextBox x:Name="promo"
                          Height="30"
@@ -168,15 +168,15 @@
                   Grid.Column="2"
                   Header="5. Доп. Ингридиенты">
             <StackPanel>
-                <RadioButton x:Name="CheesRbtn"
+                <CheckBox x:Name="CheesRbtn"
                              Content="Сыр - 75"
-                             IsChecked="True"/>
-                <RadioButton x:Name="MushroomsRbtn"
+                             Click="AnyParameter_Changed"/>
+                <CheckBox x:Name="MushroomsRbtn"
                              Content="Грибы - 200"
-                             IsChecked="True"/>
-                <RadioButton x:Name="pepperRbtn"
+                             Click="AnyParameter_Changed"/>
+                <CheckBox x:Name="pepperRbtn"
                              Content="Халапеньо - 150"
-                             IsChecked="True"/>
+                             Click="AnyParameter_Changed"/>
             </StackPanel>
         </GroupBox>
 
